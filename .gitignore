@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.vite/
+*.log
+.DS_Store
+.env
+.env.local
+# generated lab data (big files)
+tracks/04-backend-db/labs/**/data/
+
+# batch archives delivered by Claude (already extracted)
+.batches/

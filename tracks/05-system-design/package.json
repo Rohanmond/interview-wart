@@ -1,0 +1,11 @@
+{
+  "name": "@iw/design",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "watch": "vitest",
+    "run": "tsx",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

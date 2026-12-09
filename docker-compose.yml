@@ -1,0 +1,26 @@
+# Local databases for Track 4 (Backend & DB) and the fullstack builds in Track 3.
+#   npm run db:up      -> starts Postgres 16 on :5432 and Redis 7 on :6379
+#   npm run db:psql    -> opens psql inside the container
+#   npm run db:down    -> stops both (data is kept in the named volume)
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: wart
+      POSTGRES_PASSWORD: wart
+      POSTGRES_DB: wart
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./tracks/04-backend-db/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wart -d wart"]
+      interval: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+volumes:
+  pgdata:

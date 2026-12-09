@@ -1,0 +1,37 @@
+{
+  "name": "interview-wart",
+  "private": true,
+  "description": "Rohan's 30-day fullstack SDE-2 interview sprint: 5 tracks, every problem runnable and tested.",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "workspaces": [
+    "tracks/01-dsa",
+    "tracks/02-js-react",
+    "tracks/03-machine-coding/ui",
+    "tracks/03-machine-coding/api",
+    "tracks/04-backend-db",
+    "tracks/05-system-design"
+  ],
+  "scripts": {
+    "dsa": "npm run -w @iw/dsa",
+    "js": "npm run -w @iw/js",
+    "ui": "npm run -w @iw/mc-ui",
+    "api": "npm run -w @iw/mc-api",
+    "be": "npm run -w @iw/backend",
+    "design": "npm run -w @iw/design",
+    "dev": "concurrently -n api,ui -c blue,magenta \"npm run dev -w @iw/mc-api\" \"npm run dev -w @iw/mc-ui\"",
+    "test:all": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:psql": "docker compose exec postgres psql -U wart -d wart"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "concurrently": "^9.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@iw/js",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "watch": "vitest",
+    "run": "tsx",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  }
+}
