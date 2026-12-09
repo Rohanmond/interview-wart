@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "find": "tsx scripts/find-issues.ts",
+    "fresh": "tsx scripts/find-issues.ts --fresh",
     "test": "vitest run",
     "watch": "vitest",
     "typecheck": "tsc -p tsconfig.json"

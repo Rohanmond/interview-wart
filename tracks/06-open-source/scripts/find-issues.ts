@@ -6,6 +6,8 @@
  *   npm run oss find -- twentyhq/twenty      # one repo
  *   npm run oss find -- --days 30            # only issues touched in the last 30 days (default 120)
  *   npm run oss find -- --labels             # show which beginner-ish labels each repo really uses
+ *   npm run oss fresh                        # new issues (last 21 days), no linked PR, ≤2 comments, any label
+ *   npm run oss fresh -- twentyhq/twenty --days 7
  *
  * Without a token GitHub allows ~10 searches a minute, so this waits between repos.
  * Faster: export GITHUB_TOKEN=$(gh auth token)   (or a fine-grained token with public read access)
@@ -16,7 +18,8 @@ import { REPOS, type RepoPick } from '../src/repos';
 const args = process.argv.slice(2);
 const token = process.env.GITHUB_TOKEN;
 const daysIdx = args.indexOf('--days');
-const days = daysIdx >= 0 ? Number(args[daysIdx + 1]) : 120;
+const fresh = args.includes('--fresh');
+const days = daysIdx >= 0 ? Number(args[daysIdx + 1]) : fresh ? 21 : 120;
 const showLabels = args.includes('--labels');
 const filter = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--days');
 
@@ -39,7 +42,7 @@ for (const [idx, pick] of picks.entries()) {
       console.log(`  labels: ${(await beginnerLabels(pick.slug, { token })).join(' | ') || '(none look beginner-related)'}`);
       continue;
     }
-    const issues = mergeIssues([await searchIssues(pick.slug, pick.labels, { token, updatedWithinDays: days })]);
+    const issues = mergeIssues([await searchIssues(pick.slug, pick.labels, { token, updatedWithinDays: days, fresh })]);
     console.log(formatTable(issues.slice(0, 8)));
   } catch (e) {
     console.log(`  ! ${(e as Error).message}`);
@@ -47,6 +50,7 @@ for (const [idx, pick] of picks.entries()) {
 }
 
 console.log(
-  '\nNext: open 2–3 issues, read the whole thread, then comment "I would like to work on this" with your plan.\n' +
+  (fresh ? '\nFresh issues have no maintainer sign-off yet: look for a bot/maintainer triage comment and a prio label.\n' : '') +
+    '\nNext: open 2–3 issues, read the whole thread, then comment "I would like to work on this" with your plan.\n' +
     'Log what you claim in tracks/06-open-source/CONTRIBUTIONS.md.',
 );

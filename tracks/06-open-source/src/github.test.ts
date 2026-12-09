@@ -21,6 +21,12 @@ describe('github helpers', () => {
     expect(q).toBe('repo:twentyhq/twenty is:issue is:open label:"good first issue","help wanted" updated:>=2026-11-09 no:assignee');
   });
 
+  it('fresh mode drops labels and asks for new, quiet issues with no linked PR', () => {
+    const q = buildQuery('honojs/hono', ['good first issue'], { now: NOW, updatedWithinDays: 21, fresh: true });
+    expect(q).toBe('repo:honojs/hono is:issue is:open -linked:pr comments:<=2 created:>=2026-11-18 no:assignee');
+    expect(buildQuery('a/b', [], { now: NOW, fresh: true, maxComments: 0 })).toContain('comments:<=0');
+  });
+
   it('buildQuery can include assigned issues', () => {
     expect(buildQuery('a/b', ['x'], { now: NOW, unassigned: false })).not.toContain('no:assignee');
   });

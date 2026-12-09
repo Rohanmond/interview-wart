@@ -16,6 +16,11 @@ export interface RepoPick {
 
 const BEGINNER_LABELS = ['good first issue', 'good-first-issue', 'help wanted', 'help-wanted', 'beginner', 'easy', 'community'];
 
+/**
+ * Checked against the live repos on 9 Dec 2026. Labelled issues are scarce and crowded (often 5+ competing PRs),
+ * so `npm run oss fresh` is usually the better search: new, unlinked, quiet issues with no label filter.
+ */
+
 export const REPOS: RepoPick[] = [
   {
     slug: 'twentyhq/twenty',
@@ -26,10 +31,10 @@ export const REPOS: RepoPick[] = [
     setup: 'medium',
   },
   {
-    slug: 'calcom/cal.com',
+    slug: 'calcom/cal.diy', // renamed from calcom/cal.com; the old slug fails search with "Validation Failed"
     category: 'backend-fullstack',
     stack: 'Next.js, tRPC, Prisma, Postgres, Zod, Turborepo',
-    why: 'The best-known fullstack TS repo; recruiters recognise it. Big monorepo, so set up early.',
+    why: 'The best-known fullstack TS repo (Cal.com); recruiters recognise it. Big monorepo, so set up early.',
     labels: BEGINNER_LABELS,
     setup: 'hard',
   },
@@ -38,15 +43,15 @@ export const REPOS: RepoPick[] = [
     category: 'backend-fullstack',
     stack: 'Next.js, TypeScript, Prisma, Postgres',
     why: 'Easiest setup in the list; aim for your first merged PR here.',
-    labels: BEGINNER_LABELS,
+    labels: [...BEGINNER_LABELS, '🙋🏻\u200d♂️help wanted', '🕹️ oss.gg', 'community request'],
     setup: 'easy',
   },
   {
     slug: 'novuhq/novu',
     category: 'backend-fullstack',
     stack: 'NestJS, queues (BullMQ), Mongo/Redis, React',
-    why: 'A real notification system, so it doubles as prep for your HLD notification design (Day 8).',
-    labels: BEGINNER_LABELS,
+    why: 'A real notification system, so it doubles as prep for your HLD notification design (Day 8). Note: limits external PRs; ask in the issue first.',
+    labels: [...BEGINNER_LABELS, 'Community Ticket'],
     setup: 'medium',
   },
   {
@@ -54,7 +59,7 @@ export const REPOS: RepoPick[] = [
     category: 'applied-ai',
     stack: 'Next.js, TypeScript, Postgres, ClickHouse (LLM observability)',
     why: 'Traces, costs and evals for LLM apps; ties straight to your LLM import + spend-cap story.',
-    labels: BEGINNER_LABELS,
+    labels: [...BEGINNER_LABELS, 'community-contribution'],
     setup: 'medium',
   },
   {
@@ -94,7 +99,7 @@ export const REPOS: RepoPick[] = [
     category: 'india',
     stack: 'TypeScript/React frontend, Go backend (observability, OpenTelemetry)',
     why: 'Indian-founded, merges PRs fast. Frontend issues are in your stack; backend is Go.',
-    labels: BEGINNER_LABELS,
+    labels: [...BEGINNER_LABELS, 'community-pr'],
     setup: 'medium',
   },
   {
@@ -102,6 +107,22 @@ export const REPOS: RepoPick[] = [
     category: 'india',
     stack: 'Backend-as-a-service (PHP core; many TypeScript SDKs and console in Svelte)',
     why: 'Indian-origin and well known. Look at the SDK and console repos for TS work.',
+    labels: BEGINNER_LABELS,
+    setup: 'medium',
+  },
+  {
+    slug: 'honojs/hono',
+    category: 'backend-fullstack',
+    stack: 'TypeScript web framework (routing, middleware), runs on Node/Bun/edge',
+    why: 'Small, well-tested codebase: a bug fix is a 5-line change plus tests. Issues get claimed within a day, so move fast.',
+    labels: BEGINNER_LABELS,
+    setup: 'easy',
+  },
+  {
+    slug: 'drizzle-team/drizzle-orm',
+    category: 'backend-fullstack',
+    stack: 'TypeScript ORM + drizzle-kit migrations (Postgres, MySQL, SQLite)',
+    why: 'SQL-level bugs (escaping, defaults, returning) teach the database side directly.',
     labels: BEGINNER_LABELS,
     setup: 'medium',
   },

@@ -19,6 +19,13 @@ export interface SearchOptions {
   /** Only issues updated in the last N days (default 120); stale issues are often abandoned. */
   updatedWithinDays?: number;
   now?: Date;
+  /**
+   * Fresh mode: ignore labels and return issues *created* in the window that no PR links to yet
+   * and that have at most `maxComments` comments. These are new bugs nobody has picked up.
+   */
+  fresh?: boolean;
+  /** Fresh mode only (default 2). */
+  maxComments?: number;
 }
 
 /**
@@ -26,10 +33,14 @@ export interface SearchOptions {
  * GitHub treats comma-separated label values as OR: label:"a","b" matches issues with either label.
  */
 export function buildQuery(repo: string, labels: string[], opts: SearchOptions = {}): string {
-  const { unassigned = true, updatedWithinDays = 120, now = new Date() } = opts;
+  const { unassigned = true, updatedWithinDays = 120, now = new Date(), fresh = false, maxComments = 2 } = opts;
   const since = new Date(now.getTime() - updatedWithinDays * 86_400_000).toISOString().slice(0, 10);
-  const labelPart = `label:${labels.map((l) => `"${l}"`).join(',')}`;
-  const parts = [`repo:${repo}`, 'is:issue', 'is:open', labelPart, `updated:>=${since}`];
+  const parts = [`repo:${repo}`, 'is:issue', 'is:open'];
+  if (fresh) {
+    parts.push('-linked:pr', `comments:<=${maxComments}`, `created:>=${since}`);
+  } else {
+    parts.push(`label:${labels.map((l) => `"${l}"`).join(',')}`, `updated:>=${since}`);
+  }
   if (unassigned) parts.push('no:assignee');
   return parts.join(' ');
 }
