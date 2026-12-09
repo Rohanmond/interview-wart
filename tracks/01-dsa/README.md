@@ -38,3 +38,11 @@ Stuck? Paste your attempt in chat and ask for **hint 1** (a question), **hint 2*
 | 2 | Fri 11 Dec | `day-02/0238-product-of-array-except-self`, `day-02/0128-longest-consecutive-sequence`, `day-02/0560-subarray-sum-equals-k` |
 | 3 | Sat 12 Dec | `day-03/0167-two-sum-ii-sorted`, `day-03/0015-3sum`, `day-03/0042-trapping-rain-water` |
 | 4 | Sun 13 Dec | Review: see [`day-04/REVIEW.md`](day-04/REVIEW.md) |
+
+## Data structures you build once and reuse
+
+| Folder | What | Used by |
+| --- | --- | --- |
+| [`structures/min-heap`](structures/min-heap/README.md) | Binary min-heap with a comparator (lesson + tests) | 347 Top K, 215 Kth Largest, 23 Merge K Lists, 295 Median, Dijkstra |
+
+Import it in a solution with `import { MinHeap } from '../../structures/min-heap/heap';`.
