@@ -1,0 +1,11 @@
+{
+  "name": "@iw/oss",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "find": "tsx scripts/find-issues.ts",
+    "test": "vitest run",
+    "watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

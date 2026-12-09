@@ -9,6 +9,7 @@ Rohan's 30-day fullstack SDE-2 interview sprint (10 Dec 2026 – 8 Jan 2027). It
 | 3 · Machine coding | `tracks/03-machine-coding/ui` (`@iw/mc-ui`) + `api` (`@iw/mc-api`) | A Vite + React 19 lab app you **see in the browser**, a vanilla JS variant for no-framework rounds, an Express API, React Testing Library tests | `npm run dev`, `npm run ui …`, `npm run api …` |
 | 4 · Backend & DB | `tracks/04-backend-db` (`@iw/backend`) | Learn-then-apply labs: Express APIs, event-loop predictions, streams, Postgres (Docker) | `npm run be …` |
 | 5 · System design | `tracks/05-system-design` (`@iw/design`) | HLD templates with **tested estimates**, LLD in TypeScript with full test suites, frontend SD (RADIO) | `npm run design …` |
+| 6 · Open source | `tracks/06-open-source` (`@iw/oss`) | Shortlist of backend, fullstack and applied-AI repos, a **runnable issue finder** (GitHub API), PR checklist, contribution log and interview-story template | `npm run oss find` |
 
 Tracker: the playbook doc's **30-Day Sprint** tab (one sub-tab per track). The day-to-folder map is in [`SPRINT.md`](SPRINT.md).
 
@@ -39,6 +40,7 @@ npm run dev                                           # machine-coding lab: http
 npm run ui watch  -- day-01-autocomplete
 npm run be watch  -- day-01-rest
 npm run design watch -- day-03-lld-parking-lot
+npm run oss find                                      # open, unassigned beginner issues in the shortlist
 npm run test:all                                      # everything (expect red until you solve things)
 ```
 
