@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 8 · Grid Lights (vanilla)</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 32px; }
+      #app { display: inline-grid; grid-template-columns: repeat(3, 64px); gap: 8px; }
+      #app button, #app div { width: 64px; height: 64px; border-radius: 6px; }
+      #app button { border: 1px solid #9ca3af; background: white; cursor: pointer; }
+      #app button[data-on='true'] { background: #22c55e; }
+    </style>
+  </head>
+  <body>
+    <a href="/">← back to the lab</a>
+    <h2>Day 8 · Grid Lights (vanilla JS)</h2>
+    <div id="app"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,5 +1,7 @@
 # interview-wart
 
+> **From 14 Dec the focus is senior frontend.** Start with [`senior-frontend/`](senior-frontend/README.md): the plan, research digest, JS utilities, builds, design prompts, stories and take-homes. Track 1 (DSA) continues; Tracks 4 and 6 are paused.
+
 Rohan's 30-day fullstack SDE-2 interview sprint (10 Dec 2026 – 8 Jan 2027). It is a **monorepo with one workspace per track**. Every problem has a full written spec with constraints and examples, a starter file you code in, a playground you can `console.log` in, and tests that tell you when you are done. Nothing here is a one-line prompt.
 
 | Track | Workspace | What is inside | Run with |

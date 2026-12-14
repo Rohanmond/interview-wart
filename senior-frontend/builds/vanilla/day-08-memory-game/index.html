@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 8 · Memory game (vanilla)</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 32px; max-width: 520px; }
+      #app button[data-state] { width: 72px; height: 72px; font-size: 32px; margin: 4px; border-radius: 8px; border: 1px solid #d1d5db; }
+      #app button[data-state='hidden'] { background: #1f2937; }
+      #app button[data-state='matched'] { background: #dcfce7; }
+    </style>
+  </head>
+  <body>
+    <a href="/">← back to the lab</a>
+    <h2>Day 8 · Memory game (vanilla JS)</h2>
+    <div id="app"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

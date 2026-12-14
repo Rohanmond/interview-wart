@@ -1,0 +1,13 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; color: #1f2937; }
+.layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+.sidebar { background: #111827; color: #e5e7eb; padding: 16px; }
+.sidebar a { color: inherit; text-decoration: none; }
+.sidebar ul { list-style: none; padding: 0; margin: 16px 0 0; }
+.sidebar li { margin-bottom: 12px; }
+.sidebar .brand { font-weight: 700; font-size: 18px; }
+.sidebar .day { display: inline-block; min-width: 52px; color: #9ca3af; font-size: 12px; }
+.sidebar .meta { display: block; color: #9ca3af; font-size: 12px; margin-left: 52px; }
+.sidebar a.active { color: #fff; font-weight: 600; }
+.content { padding: 24px 32px; max-width: 960px; }
+.tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px; background: #374151; margin-left: 6px; }
