@@ -4,7 +4,8 @@ Each utility has a folder with `README.md` (spec, where it was asked, follow-ups
 
 | Day | Utilities | Tests |
 | --- | --- | --- |
-| 5 | `debounce` (leading, trailing, cancel, flush) · `throttle` (leading, trailing) · `memoize` (resolver, async eviction) | 30 |
+| 5 | `debounce` (leading, trailing, cancel, flush) · `memoize` (resolver, async eviction) | 23 |
+| 9 | `throttle` (leading, trailing): the folder stays in `day-05/`; do it on Day 9 as a 15-min recall drill | 7 |
 | 6 | `MyPromise` (then, catch, finally, adoption) · `promiseAll` / `AllSettled` / `Race` / `Any` | 32 |
 | 7 | `runWithLimit` · `retry` with backoff · `withTimeout` with abort | 21 |
 | 8 | `myNew` / `myInstanceOf` / `objectCreate` · `sum` + `curry` · chainable `calc` | 30 |

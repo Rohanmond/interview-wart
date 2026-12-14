@@ -18,13 +18,16 @@ Saturdays: a take-home or trial-day simulation replaces machine coding and desig
 
 ## Days
 
+Similar utilities are deliberately **spaced apart**, not done back to back: throttle comes 4 days after debounce, as a recall drill. Doing it from memory after a gap is what makes it stick, and it's how the interview tests it.
+
+
 | Day | Date | JS internals | Build | Frontend design | Fundamentals · behavioral | DSA |
 | --- | --- | --- | --- | --- | --- | --- |
-| 5 | Mon 14 Dec | debounce, throttle, memoize (`js/day-05`) | Autocomplete (`tracks/03`, day-01) | RADIO + autocomplete (`design/day-05`) | 8 STAR headlines + 90-sec pitch | Top K (heap), hashing |
+| 5 | Mon 14 Dec | debounce, memoize (`js/day-05`) | Autocomplete (`tracks/03`, day-01) | RADIO + autocomplete (`design/day-05`) | 8 STAR headlines + 90-sec pitch | Top K (heap), hashing |
 | 6 | Tue 15 Dec | MyPromise + all/allSettled/race/any (`js/day-06`) | Vanilla: data table + pagination (`builds/vanilla/day-06-data-table`) | News feed | Event loop, rendering pipeline, async vs defer | Sliding window |
 | 7 | Wed 16 Dec | runWithLimit, retry, withTimeout (`js/day-07`) | React: file explorer (`builds/src/builds/day-07-file-explorer`) | Chat app (WhatsApp/Slack web) | STAR 1–3 | Intervals |
 | 8 | Thu 17 Dec | myNew/instanceof/create, curry, calc chain (`js/day-08`) | Vanilla: memory game + Grid Lights (`builds/vanilla/day-08-*`) | Restaurant page + live order tracking | Core Web Vitals in DevTools | Stack and strings |
-| 9 | Fri 18 Dec | Dependency-aware task runner, EventEmitter, clearAllTimeout | React: infinite-scroll feed with error/empty/retry states | Kanban / JIRA board | Security: XSS, CSRF, CSP, CORS, JWT refresh | Graphs, topo sort |
+| 9 | Fri 18 Dec | Throttle as a 15-min recall drill (`js/day-05/throttle`), dependency-aware task runner, EventEmitter, clearAllTimeout | React: infinite-scroll feed with error/empty/retry states | Kanban / JIRA board | Security: XSS, CSRF, CSP, CORS, JWT refresh | Graphs, topo sort |
 | 10 | Sat 19 Dec | 20 output puzzles | Take-home #1 (`take-home/day-10-watchlist`) | — | STAR 4–5 | Trees |
 | 11 | Sun 20 Dec | **Mock 1** | Redo the Redo rows | | | |
 | 12 | Mon 21 Dec | Deep clone, flatten, path → object | React: Tabs as a reusable package with Context | Design system | React internals; build useState/useEffect | Heaps, quickselect |
