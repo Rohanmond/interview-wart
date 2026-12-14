@@ -1,4 +1,4 @@
-import { isMain } from '../../lib/harness';
+import { isMain } from "../../lib/harness";
 
 /**
  * LeetCode 1 · Two Sum — full problem statement in README.md (same folder).
@@ -6,8 +6,18 @@ import { isMain } from '../../lib/harness';
  * Return the two positions [i, j] with nums[i] + nums[j] === target.
  */
 export function twoSum(nums: number[], target: number): [number, number] {
-  // TODO(Rohan): write your solution here.
-  throw new Error('twoSum: not implemented yet');
+  const indexMap = new Map();
+  for (let i = 0; i < nums.length; i++) {
+    const num = nums[i];
+    const rem = target - num;
+    if (indexMap.has(rem)) {
+      return [indexMap.get(rem), i];
+    }
+
+    indexMap.set(num, i);
+  }
+
+  return [-1, -1];
 }
 
 // ───────────────────────────── Playground ─────────────────────────────
