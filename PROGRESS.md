@@ -1,0 +1,202 @@
+# Progress
+
+Tick `[x]` when the tests pass or the item is done. Any AI working with you reads this first (see `AGENTS.md`). Add the score after the item, e.g. `(13/13)`.
+
+## Carried over from Days 1–4
+
+- [x] DSA: Two Sum (`tracks/01-dsa/day-01/0001-two-sum`)
+- [x] DSA: Group Anagrams (`tracks/01-dsa/day-01/0049-group-anagrams`)
+- [ ] DSA: Top K Frequent (heap + bucket) (`tracks/01-dsa/day-01/0347-top-k-frequent-elements`)
+- [ ] DSA: min-heap (`tracks/01-dsa/structures/min-heap`)
+- [ ] Original Days 1–4 rows in Tracks 2, 3, 5 (optional catch-up; Days 5+ supersede them)
+
+## Day 5 · Mon 14 Dec
+
+- [x] JS: debounce (13/13)
+- [ ] JS: memoize (`senior-frontend/js/day-05/memoize`)
+- [ ] Build: Autocomplete (`tracks/03`, day-01)
+- [ ] Design: RADIO + autocomplete (`design/day-05`)
+- [ ] Fundamentals / behavioral: 8 STAR headlines + 90-sec pitch
+- [ ] DSA: Top K (heap), hashing
+
+## Day 6 · Tue 15 Dec
+
+- [ ] JS: MyPromise + all/allSettled/race/any (`js/day-06`)
+- [ ] Build: Vanilla: data table + pagination (`builds/vanilla/day-06-data-table`)
+- [ ] Design: News feed
+- [ ] Fundamentals / behavioral: Event loop, rendering pipeline, async vs defer
+- [ ] DSA (2 problems): Sliding window
+
+## Day 7 · Wed 16 Dec
+
+- [ ] JS: runWithLimit, retry, withTimeout (`js/day-07`)
+- [ ] Build: React: file explorer (`builds/src/builds/day-07-file-explorer`)
+- [ ] Design: Chat app (WhatsApp/Slack web)
+- [ ] Fundamentals / behavioral: STAR 1–3
+- [ ] DSA (2 problems): Intervals
+
+## Day 8 · Thu 17 Dec
+
+- [ ] JS: myNew/instanceof/create, curry, calc chain (`js/day-08`)
+- [ ] Build: Vanilla: memory game + Grid Lights (`builds/vanilla/day-08-*`)
+- [ ] Design: Restaurant page + live order tracking
+- [ ] Fundamentals / behavioral: Core Web Vitals in DevTools
+- [ ] DSA (2 problems): Stack and strings
+
+## Day 9 · Fri 18 Dec
+
+- [ ] JS: Throttle as a 15-min recall drill (`js/day-05/throttle`), dependency-aware task runner, EventEmitter, clearAllTimeout
+- [ ] Build: React: infinite-scroll feed with error/empty/retry states
+- [ ] Design: Kanban / JIRA board
+- [ ] Fundamentals / behavioral: Security: XSS, CSRF, CSP, CORS, JWT refresh
+- [ ] DSA (2 problems): Graphs, topo sort
+
+## Day 10 · Sat 19 Dec
+
+- [ ] JS: 20 output puzzles
+- [ ] Build: Take-home #1 (`take-home/day-10-watchlist`)
+- [ ] Fundamentals / behavioral: STAR 4–5
+- [ ] DSA (2 problems): Trees
+
+## Day 11 · Sun 20 Dec
+
+- [ ] JS: **Mock 1**
+- [ ] Build: Redo the Redo rows
+
+## Day 12 · Mon 21 Dec
+
+- [ ] JS: Deep clone, flatten, path → object
+- [ ] Build: React: Tabs as a reusable package with Context
+- [ ] Design: Design system
+- [ ] Fundamentals / behavioral: React internals; build useState/useEffect
+- [ ] DSA (2 problems): Heaps, quickselect
+
+## Day 13 · Tue 22 Dec
+
+- [ ] JS: Memoize with a Map trie, TTL memoize, localStorage TTL
+- [ ] Build: Vanilla: N×N tic-tac-toe, K in a row, undo
+- [ ] Design: Google Calendar
+- [ ] Fundamentals / behavioral: Next.js rendering modes, hydration, SEO
+- [ ] DSA (2 problems): Binary search
+
+## Day 14 · Wed 23 Dec
+
+- [ ] JS: Array polyfills, JSON.stringify subset
+- [ ] Build: React: virtualized 10k-row list
+- [ ] Design: E-commerce listing + product page
+- [ ] Fundamentals / behavioral: Networking and caching
+- [ ] DSA (2 problems): Trees: views, LCA
+
+## Day 15 · Thu 24 Dec
+
+- [ ] JS: Undo/redo history, LRU with pluggable eviction
+- [ ] Build: Vanilla: nested comments
+- [ ] Design: Google Docs
+- [ ] Fundamentals / behavioral: STAR 6
+- [ ] DSA (2 problems): Trie, group anagrams
+
+## Day 16 · Fri 25 Dec
+
+- [ ] JS: Output marathon incl. useEffect order
+- [ ] Build: React: stopwatch + progress queue (`tracks/03`) + toast stack
+- [ ] Design: Toast / notification system
+- [ ] Fundamentals / behavioral: Bundling, micro-frontends
+- [ ] DSA (2 problems): 1-D DP
+
+## Day 17 · Sat 26 Dec
+
+- [ ] Build: Take-home #2 (AI allowed, video walkthrough) + PR review
+- [ ] Fundamentals / behavioral: STAR 7
+- [ ] DSA (2 problems): 2-D DP
+
+## Day 18 · Sun 27 Dec
+
+- [ ] JS: **Mock 2** (Uber style)
+- [ ] Build: Redo
+- [ ] Fundamentals / behavioral: Resume bullets with numbers
+
+## Day 19 · Mon 28 Dec
+
+- [ ] JS: TypeScript generics, conditional and mapped types
+- [ ] Build: React + TS: multi-step form + OTP
+- [ ] Design: JSON-driven form engine
+- [ ] Fundamentals / behavioral: Accessibility
+- [ ] DSA (2 problems): Linked list, min stack
+
+## Day 20 · Tue 29 Dec
+
+- [ ] JS: Redux-like store, feature-flag client, A/B SDK
+- [ ] Build: Vanilla: e-commerce listing with cart (Flipkart)
+- [ ] Design: Video player with captions
+- [ ] Fundamentals / behavioral: Testing strategy
+- [ ] DSA (2 problems): Union-find
+
+## Day 21 · Wed 30 Dec
+
+- [ ] JS: Circuit breaker, priority pool, async flatten
+- [ ] Build: React: calendar view
+- [ ] Design: ChatGPT-style streaming UI
+- [ ] Fundamentals / behavioral: STAR 8 + layoff framing
+- [ ] DSA (2 problems): 2 mediums in 45 min
+
+## Day 22 · Thu 31 Dec
+
+- [ ] JS: Speed round: 10 × 12 min
+- [ ] Build: React: seat booking with hold timer
+- [ ] Design: Backend HLD: URL shortener, rate limiter, LRU
+- [ ] Fundamentals / behavioral: Node API design, JWT
+- [ ] DSA (2 problems): Mixed
+
+## Day 23 · Fri 1 Jan
+
+- [ ] JS: Review weak utilities (half day)
+- [ ] Build: React: streaming log viewer
+- [ ] Design: Backend HLD: WhatsApp + BookMyShow
+- [ ] Fundamentals / behavioral: Record all 8 stories
+- [ ] DSA (2 problems): 1 hard
+
+## Day 24 · Sat 2 Jan
+
+- [ ] Build: Trial-day simulation, 6 h (`take-home/`)
+- [ ] Fundamentals / behavioral: Product sense
+
+## Day 25 · Sun 3 Jan
+
+- [ ] JS: **Mock 3** (Atlassian style)
+- [ ] Build: Redo
+
+## Day 26 · Mon 4 Jan
+
+- [ ] JS: Company pack: Atlassian, Razorpay, Zeta
+- [ ] Build: Weakest React build, 60 min
+- [ ] Design: Your project's architecture in 15 min
+- [ ] Fundamentals / behavioral: Values / LP mapping
+- [ ] DSA (2 problems): Company-tagged
+
+## Day 27 · Tue 5 Jan
+
+- [ ] JS: Company pack: Uber, Rippling
+- [ ] Build: Weakest vanilla build
+- [ ] Design: Offline-first email client
+- [ ] Fundamentals / behavioral: Resume deep dive
+- [ ] DSA (2 problems): Company-tagged
+
+## Day 28 · Wed 6 Jan
+
+- [ ] JS: TS + React internals rapid fire
+- [ ] Build: Surprise React prompt
+- [ ] Design: Mock design
+- [ ] Fundamentals / behavioral: Salary and notice answers
+- [ ] DSA (2 problems): 2 timed
+
+## Day 29 · Thu 7 Jan
+
+- [ ] JS: Mixed rapid fire
+- [ ] Build: Surprise vanilla prompt
+- [ ] Design: RADIO checklist review
+- [ ] Fundamentals / behavioral: Story polish
+- [ ] DSA (2 problems): 2 timed
+
+## Day 30 · Fri 8 Jan
+
+- [ ] JS: **Full 5-round mock**, then rest

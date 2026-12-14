@@ -1,6 +1,8 @@
 # interview-wart
 
 > **From 14 Dec the focus is senior frontend.** Start with [`senior-frontend/`](senior-frontend/README.md): the plan, research digest, JS utilities, builds, design prompts, stories and take-homes. Track 1 (DSA) continues; Tracks 4 and 6 are paused.
+>
+> **Working with an AI (ChatGPT, Codex, Claude, Cursor):** see [`ai/README.md`](ai/README.md). Rules for assistants are in [`AGENTS.md`](AGENTS.md); progress is in [`PROGRESS.md`](PROGRESS.md). `npm run ai -- <name>` bundles a task, your code and its test results for any chat.
 
 Rohan's 30-day fullstack SDE-2 interview sprint (10 Dec 2026 – 8 Jan 2027). It is a **monorepo with one workspace per track**. Every problem has a full written spec with constraints and examples, a starter file you code in, a playground you can `console.log` in, and tests that tell you when you are done. Nothing here is a one-line prompt.
 

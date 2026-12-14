@@ -26,6 +26,7 @@
     "oss": "npm run -w @iw/oss",
     "sjs": "npm run -w @iw/sfe-js",
     "sfe": "npm run -w @iw/sfe-builds",
+    "ai": "tsx scripts/ai-context.ts",
     "dev": "concurrently -n api,ui -c blue,magenta \"npm run dev -w @iw/mc-api\" \"npm run dev -w @iw/mc-ui\"",
     "test:all": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",

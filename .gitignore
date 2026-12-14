@@ -11,3 +11,6 @@ tracks/04-backend-db/labs/**/data/
 
 # batch archives delivered by Claude (already extracted)
 .batches/
+
+# AI context bundles (npm run ai)
+.ai/

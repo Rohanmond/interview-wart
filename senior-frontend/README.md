@@ -27,7 +27,7 @@ npm run sfe watch -- day-07                # 12:00  the build's tests
 git add -A && git commit -m "day-05: js 3/3, build ✅ 70 min, design ✅" && git push
 ```
 
-Paste anything you want reviewed into chat: a utility, a build, a design write-up or a story. I review it the way an interviewer would.
+To get a review from any AI: `npm run ai -- <name>` (e.g. `memoize`, `day-07-file-explorer`, `day-05-autocomplete`) copies the spec, your code and your test results to the clipboard. Paste it and type "check". Start a session with `npm run ai -- today`. Tick items in [`../PROGRESS.md`](../PROGRESS.md). Setup for ChatGPT is in [`../ai/README.md`](../ai/README.md).
 
 ## Batches
 
