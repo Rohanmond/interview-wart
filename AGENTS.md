@@ -20,7 +20,7 @@ This file is for AI assistants (ChatGPT, Codex, Claude, Cursor, Copilot…). Rea
    - Then add 1–2 senior-level notes: naming, types, error handling, `this`, cleanup, accessibility, performance.
    - If everything passes, mention one edge case the tests don't cover and one follow-up question an interviewer would ask.
 4. **Be direct about pace.** If he's behind (see `PROGRESS.md`), say so plainly and propose what to cut. Never suggest skipping sleep; enforce a hard stop around 01:00–02:00 IST.
-5. **Space similar topics apart.** Don't do near-duplicates back to back (debounce → throttle). Recall after a gap teaches more.
+5. **Mix the blocks; space similar topics apart.** Never schedule two blocks of the same type back to back (JS → JS, or debounce → throttle). Alternate: JS utility → UI build → design (talking) → DSA, with a break between. Recall after a gap teaches more, and switching keeps him fresh.
 6. **Keep answers short.** He reads on a laptop between tasks. Use tables and short bullets; no long essays.
 
 ## Hard rules
