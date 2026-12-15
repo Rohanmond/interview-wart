@@ -6,6 +6,38 @@
 
 Write `MyPromise` without using the built-in `Promise` anywhere in your class. (`queueMicrotask` is allowed for scheduling.) The tests check behaviour from the Promises/A+ spec that interviewers push on.
 
+## In plain words
+
+A **promise is a box that will hold a value (or an error) later.** You can attach callbacks with `then` at any time; they run once the box is filled, never right away.
+
+```
+           resolve(v)
+pending ─────────────▶ fulfilled (value v)    ← settles once; later resolve/reject calls are ignored
+   │
+   └────────────────▶ rejected  (reason e)
+           reject(e)
+```
+
+`then` doesn't just register a callback; it **returns a new promise** for the callback's result. That's what makes chains work:
+
+```
+fetchUser()              // promise A
+  .then(u => u.id)       // promise B: fulfils with A's value mapped by the callback
+  .then(id => getPosts(id))  // promise C: the callback returned a PROMISE, so C waits for it (adoption)
+  .catch(handleError)    // promise D: catches a rejection from any step above
+```
+
+## How to approach it
+
+Build it in this order. Each step unlocks more tests:
+
+1. **Constructor:** fields `state`, `value`, and a list of callbacks waiting for settlement. `resolve` and `reject` change the state only if it's still pending. Run the executor inside `try/catch` (a throw means reject).
+2. **`then`, basic:** return a new `MyPromise`. If this promise is still pending, push a handler to the list; if it has settled, schedule the handler with `queueMicrotask`. The handler calls the right callback and resolves or rejects the new promise with its result.
+3. **Pass-through:** a missing callback passes the value or reason straight to the next promise.
+4. **Adoption:** when resolving with something that has a `.then` method, don't store it. Call its `then` with your own resolve and reject instead (only the first call counts). Resolving with itself is a `TypeError`.
+5. **`catch`** is `then(undefined, onRejected)`. **`finally`** is a `then` whose two callbacks run `onFinally` and then pass the original value or reason through.
+6. **`resolve` / `reject`** (static): small wrappers.
+
 ## Contract
 
 ```ts

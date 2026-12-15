@@ -6,6 +6,29 @@
 
 The mid-level version ("wait N ms after the last call") is a warm-up. At senior level the interviewer adds options and asks you to keep the API of lodash's `debounce`.
 
+## In plain words
+
+**Debounce = "wait until they stop".** `fn` runs only after the calls have **paused** for `wait` ms. Every new call restarts the countdown, like a lift door that stays open as long as people keep walking in.
+
+Where you've used it: a search box that calls the API only when you stop typing, not on every key.
+
+```
+wait = 100 ms
+calls:    a        b       c
+time:     0 ------ 50 ---- 90 ---------------- 190
+fn runs:                                        c   ← once, with the LATEST args, 100 ms after the last call
+```
+
+With `leading: true`, it also runs at the **start** of a burst (good for "submit" buttons: react instantly, ignore double clicks).
+
+## How to approach it
+
+1. List the state you need between calls: the timer id, the latest args, the latest `this`, the last result.
+2. On every call: save the args and `this`, **clear** the old timer, start a new one.
+3. When the timer fires: run `fn` with the saved args (if `trailing`), then reset the state.
+4. Add `leading`: if no timer is running (a new burst), run `fn` now. Remember whether more calls came after it, so you don't run it twice for a single click.
+5. Last: `cancel` (clear everything), `flush` (if something is waiting, run it now), `pending` (is something waiting?).
+
 ## Contract
 
 ```ts

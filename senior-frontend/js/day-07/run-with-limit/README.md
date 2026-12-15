@@ -4,6 +4,27 @@
 | --- | --- | --- |
 | Zeta (twice in one loop), Uber ("Promise.all with limit = 2"), Rippling (`mapLimit`), PhysicsWallah | 25 min | Start the next task the moment a slot frees up (not in batches), keep order, stop on failure |
 
+## In plain words
+
+You have **many async jobs** (upload 200 photos) but must run **at most `limit` at a time** (say 3), because of the browser, the server or a rate limit. Think of a bank with 3 counters and a queue: when any counter frees up, the next person in line goes immediately.
+
+```
+limit = 2, tasks take: [300, 100, 200, 50] ms
+slot 1:  [task 0 ──────────── 300 ms]
+slot 2:  [task 1 ─ 100][task 2 ──── 200 ms][task 3 ─ 50]
+         0             100                 300           350  ← done; results in INPUT order: [0, 1, 2, 3]
+```
+
+A batch approach (start 2, wait for **both**, start 2 more) is the common wrong answer: slot 2 would sit idle while task 0 runs.
+
+## How to approach it
+
+1. Keep: a `results` array, an index `next` for the next task to start, a count of finished tasks, and a `failed` flag.
+2. Write `launch()`: if nothing has failed and tasks are left, take index `next++`, start that task, and when it finishes, save `results[i]` and call `launch()` again. That's what keeps each slot busy.
+3. To begin, call `launch()` `limit` times (or fewer, if there are fewer tasks).
+4. Resolve when finished = total. On the first rejection, set `failed`, reject, and stop launching.
+5. Validate `limit` first; the empty list resolves to `[]`.
+
 ## Contract
 
 ```ts

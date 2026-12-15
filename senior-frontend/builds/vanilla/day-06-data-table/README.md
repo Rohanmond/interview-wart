@@ -6,9 +6,55 @@
 
 Two parts. Do part 1 first (a pure function, 15 min), then part 2.
 
+## What you're building
+
+A table you can **sort by clicking a column header**, showing **10 rows per page**, with a **page-number bar** underneath. No React: plain TypeScript and DOM calls.
+
+```
+| ID ▲ | Name        | City      |     ← click "ID": sorted ascending ▲ → descending ▼ → original order
+| 1    | Aarav A.    | Bengaluru |
+| 2    | Diya B.     | Delhi     |
+  … 10 rows …
+Showing 1–10 of 95
+‹ Previous   [1]  2  …  10   Next ›    ← the page bar: Part 1 decides WHAT goes in it
+```
+
 ## Part 1 · `getPageItems(current, total, siblings = 1)` in `pagination.ts`
 
-Return the list of page buttons to show, with `'…'` for gaps.
+### In plain words
+
+With 10 pages you can't show 10 buttons, so the bar shows:
+- **page 1** (always, to jump to the start)
+- **the last page** (always, to jump to the end)
+- **the current page and `siblings` pages on each side** (with siblings = 1: one before, one after)
+- **`'…'`** wherever pages were skipped
+
+`getPageItems` draws nothing. It returns the list of what the bar should contain, and Part 2 loops over it to create buttons.
+
+```ts
+getPageItems(5, 10)  →  [1, '…', 4, 5, 6, '…', 10]
+```
+
+### How to approach it (3 steps)
+
+**Step 1. Collect** the pages that must be shown in a `Set`: `1`, `total`, and `current - siblings` … `current + siblings`, ignoring anything below 1 or above `total`.
+For `(5, 10)`: `{1, 10, 4, 5, 6}`.
+
+**Step 2. Sort** them: `[1, 4, 5, 6, 10]`.
+
+**Step 3. Walk** the sorted list and look at the gap between each pair of neighbours `prev → next`:
+
+| `next − prev` | Means | Add before `next` |
+| --- | --- | --- |
+| 1 | nothing skipped | nothing |
+| 2 | exactly **one** page skipped | that page (`prev + 1`), because `…` would take the same space |
+| more than 2 | several pages skipped | `'…'` |
+
+For `(5, 10)`: 1→4 skips 2 and 3, so `'…'`; 4→5 and 5→6 have no gap; 6→10 skips 7–9, so `'…'`. Result: `[1, '…', 4, 5, 6, '…', 10]`.
+
+For `(4, 10)`: collected `{1, 3, 4, 5, 10}`; 1→3 skips only page 2, so show `2`. Result: `[1, 2, 3, 4, 5, '…', 10]`.
+
+### The rules, exactly
 
 1. Always show page 1, the last page, and `current - siblings` … `current + siblings` (clipped to 1…total).
 2. Sort them. Where two shown pages are more than 1 apart, put `'…'` between them, **unless exactly one page is missing**. Then show that page instead, because an ellipsis that hides one page wastes space.
@@ -25,6 +71,16 @@ Return the list of page buttons to show, with `'…'` for gaps.
 | 6, 20 (siblings 2) | `[1, '…', 4, 5, 6, 7, 8, '…', 20]` |
 
 ## Part 2 · `createDataTable(root, options)` in `data-table.ts`
+
+### How to approach it
+
+1. **Keep state in 3 variables:** `page`, `sortKey`, `sortDir`. Everything on screen is derived from them plus `rows`.
+2. **One `render()` function** rebuilds the table, summary and page bar from the state, then swaps them in with `container.replaceChildren(...)`. To change anything: update the state, then call `render()`.
+3. **One click listener** on the container (event delegation). Put `data-sort="id"` on header buttons and `data-page="3"` on page buttons, and read them in the listener. This also survives re-renders.
+4. To sort, copy the rows (`[...rows].sort(...)`) so `none` can return to the original order. Numbers compare with `a - b`, strings with `localeCompare`.
+5. Build every element with `document.createElement` and set text with `textContent`, never HTML strings.
+
+### The contract
 
 ```ts
 createDataTable(root: HTMLElement, {

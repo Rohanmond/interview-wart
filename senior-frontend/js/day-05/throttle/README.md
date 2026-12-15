@@ -6,6 +6,29 @@
 
 Throttle runs `fn` **at most once per `wait` ms**, however often it is called. Scroll and resize handlers are the classic use.
 
+## In plain words
+
+**Throttle = "at most once every N ms".** However fast the calls come, `fn` runs at most once per window. Unlike debounce, the timer is **not** restarted by new calls, so `fn` keeps running at a steady rate while the calls continue.
+
+Where you've used it: a scroll or resize handler that updates layout at most every 100 ms instead of 60 times a second.
+
+```
+wait = 100 ms, a call every 10 ms
+calls:    ||||||||||||||||||||||||||||||||||| (0 → 340)
+fn runs:  ^         ^         ^         ^         ^
+          0        100       200       300       400   ← steady, once per window
+```
+
+Debounce on the same stream would run **once**, at 440.
+
+## How to approach it
+
+1. State: the timer for the current window, the latest pending args and `this`, the last result.
+2. A call when **no window is open**: run `fn` now (if `leading`), open a window (`setTimeout(close, wait)`).
+3. A call **during** a window: just remember the latest args.
+4. When the window closes: if calls came in during it (and `trailing`), run `fn` with the latest args **and open a new window**.
+5. `cancel`: clear the timer and the pending args.
+
 ## Contract
 
 ```ts

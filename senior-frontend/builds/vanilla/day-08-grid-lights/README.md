@@ -4,6 +4,25 @@
 | --- | --- | --- |
 | Cars24 (machine coding), Uber ("grid light box"), a GreatFrontEnd classic | 30 min | Tracking click order, timed reverse playback, ignoring input while it plays |
 
+## What you're building
+
+A small grid of lights (3×3 with an empty centre by default):
+
+```
+[ ][ ][ ]          click cells in any order → they turn green
+[ ]   [ ]          when ALL are green, they switch off one by one,
+[ ][ ][ ]          in REVERSE order of clicking, every 300 ms
+```
+
+While they're switching off, clicks do nothing. Afterwards you can play again.
+
+## How to approach it
+
+1. Render the grid from `layout`: a `<button>` for `true`, an empty `<div>` for `false`.
+2. Keep an array `order` of the buttons in the order they were clicked.
+3. On click: ignore it if switching off is in progress or the cell is already on; otherwise turn it on and push it.
+4. When `order.length` equals the number of cells: start a `setInterval` that pops the last button and turns it off; stop when `order` is empty.
+
 ## Contract
 
 ```ts

@@ -4,6 +4,25 @@
 | --- | --- | --- |
 | MakeMyTrip, Zepto, Flipkart ("auto retry promise"), Atlassian (max retries + wait interval) | 15 min | Backoff, a `shouldRetry` filter, rejecting with the LAST error |
 
+## In plain words
+
+**Try again if it fails, waiting longer each time.** Networks fail randomly; a second try often works. Waiting longer between tries ("exponential backoff") gives a struggling server room to recover.
+
+```
+retries: 3, delayMs: 100, factor: 2
+attempt 1 ✗ ── wait 100 ──▶ attempt 2 ✗ ── wait 200 ──▶ attempt 3 ✓ → resolve
+time:   0                  100                       300
+```
+
+If every attempt fails, it rejects with the **last** error. `shouldRetry` lets you give up early, for errors that will never succeed, like a 400 response.
+
+## How to approach it
+
+1. An `async` function with a loop over `attempt = 1, 2, 3…`.
+2. Inside: `try { return await fn(attempt) }`.
+3. In `catch`: if there are no retries left, or `shouldRetry(error, attempt)` says no, re-throw the error.
+4. Otherwise wait `delayMs * factor ** (attempt - 1)` (a small `sleep` with `setTimeout` in a promise), then loop.
+
 ## Contract
 
 ```ts

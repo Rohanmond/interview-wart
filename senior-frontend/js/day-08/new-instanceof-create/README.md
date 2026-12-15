@@ -6,6 +6,31 @@
 
 `call` / `apply` / `bind` are already in `tracks/02-js-react/day-03/16-call-apply-bind`. Redo them there today if they are not fresh.
 
+## In plain words
+
+Three pieces of JavaScript's object model, each rebuilt by hand:
+
+**`new Ctor(args)` does 4 things:**
+1. creates an empty object;
+2. links it to `Ctor.prototype` (so methods defined there work on it);
+3. calls `Ctor` with `this` = that object;
+4. returns the object, **unless** `Ctor` itself returned an object or a function; then it returns that instead.
+
+**`x instanceof Ctor`** walks up `x`'s prototype chain asking "is this `Ctor.prototype`?":
+
+```
+dog ──▶ Dog.prototype ──▶ Animal.prototype ──▶ Object.prototype ──▶ null
+dog instanceof Animal → true (found on the way up)    dog instanceof Array → false (reached null)
+```
+
+**`Object.create(proto)`** makes an empty object whose prototype is `proto` (which can be `null`, for a "pure dictionary" with no inherited keys).
+
+## How to approach it
+
+1. `myNew`: create `{}`, set its prototype with `Object.setPrototypeOf`, call `Ctor.apply(obj, args)`, then check the return value's type.
+2. `myInstanceOf`: guard first (primitives → `false`; a non-function `Ctor` → `TypeError`), then loop `p = Object.getPrototypeOf(p)` until you find `Ctor.prototype` or hit `null`.
+3. `objectCreate`: validate `proto`, then create, link, and `Object.defineProperties` if `props` was given.
+
 ## Contract
 
 ```ts

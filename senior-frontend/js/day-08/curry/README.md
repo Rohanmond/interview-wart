@@ -4,6 +4,29 @@
 | --- | --- | --- |
 | Zepto (`sum(1)(2)(3)()`), Paytm Money, Unacademy, Cars24 | 15 min for both | Several args per call, reusing a partial, `fn.length` |
 
+## In plain words
+
+**Currying = taking arguments one call at a time.** Each call returns a new function that **remembers** what it has received so far.
+
+```
+sum(1)        → a function remembering total 1
+sum(1)(2)     → a function remembering total 3
+sum(1)(2)(3)  → a function remembering total 6
+sum(1)(2)(3)() → 6   ← a call with NO arguments means "give me the answer"
+```
+
+Generic `curry(fn)` does the same for any function: it keeps collecting arguments until it has as many as `fn` declares (`fn.length`), then calls `fn`.
+
+```
+const add3 = curry((a, b, c) => a + b + c);   // add3.length is 3
+add3(1)(2)(3) === add3(1, 2)(3) === add3(1, 2, 3) === 6
+```
+
+## How to approach it
+
+1. `sum`: write a helper `make(total)` that returns a function. Called with numbers, it returns `make(total + those numbers)`. Called with none, it returns `total`. Because each call makes a **new** function, partials can be reused safely.
+2. `curry`: write `collect(argsSoFar)` that returns a function. Combine the old and new arguments; if there are enough, call `fn` (keeping `this`), otherwise return `collect(all)`.
+
 ## Contract
 
 ```ts

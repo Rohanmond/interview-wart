@@ -4,6 +4,29 @@
 | --- | --- | --- |
 | Zeta SDE-2 FE, live machine-coding round (the candidate passed without finishing the timer by explaining how they would add it) | 60 min | A small state machine, locking the board during the mismatch delay, timers that stop and clean up |
 
+## What you're building
+
+The classic **"find the pairs"** card game, in plain JavaScript:
+
+```
+Moves: 3     Time: 00:12
+[ ? ] [ 🍎 ] [ ? ] [ ? ]
+[ 🍌 ] [ ? ] [ ✓🍎 ] [ ? ]       ← matched pairs stay face up
+                     [Restart]
+```
+
+- Click a card to turn it over. Turn over a second one: if they match, both stay up; if not, both flip back after 1 second.
+- While two non-matching cards are showing, other clicks are ignored (the board is **locked**).
+- A move counter, a timer that starts on the first click, and a "You won" message.
+
+## How to approach it
+
+1. **Data first:** an array of cards `{ symbol, state: 'hidden' | 'revealed' | 'matched' }` and an array `open` with the indexes of the face-up, unmatched cards (0, 1 or 2).
+2. **One click handler** on the board (event delegation): ignore the click if the board is locked or the card isn't hidden; otherwise reveal it.
+3. When `open` has 2 cards: count a move, compare the symbols, then either mark both matched or lock the board and schedule the flip-back.
+4. **A `render`/`paint` function** updates each card from the data (text, `aria-label`, `data-state`, `disabled`). Change data, then repaint; don't patch the DOM in several places.
+5. Timer and win check, then Restart and `destroy`: every `setTimeout` and `setInterval` must be cleared.
+
 ## Contract
 
 ```ts

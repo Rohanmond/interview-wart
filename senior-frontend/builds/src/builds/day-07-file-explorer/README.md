@@ -4,6 +4,36 @@
 | --- | --- | --- |
 | Atlassian (accessible ARIA file tree), Cars24 (File Explorer), Swiggy SDE-1 OA, Postman (nested folders) | 75 min | Immutable recursive updates, duplicate-name validation, roving-tabindex keyboard navigation |
 
+## What you're building
+
+A **VS Code-style file tree**, built in React:
+
+```
+[New file] [New folder]
+▸ public                [+f] [+d] [✎] [✕]
+▾ src                   [+f] [+d] [✎] [✕]
+    ▸ components        [+f] [+d] [✎] [✕]
+      App.tsx                     [✎] [✕]
+      index.ts                    [✎] [✕]
+  package.json                    [✎] [✕]
+  README.md                       [✎] [✕]
+```
+
+- Click a folder name to open or close it.
+- The buttons add a file or folder inside a folder, rename, or delete.
+- New names are typed into a small input: Enter saves, Escape cancels, and duplicate names are rejected.
+- Keyboard users move with the arrow keys, like in VS Code's explorer.
+
+The tests check behaviour through **accessible names and roles** (`treeitem`, `aria-expanded`, button labels), so your markup has to follow the contract below.
+
+## How to approach it
+
+1. **State:** `tree` (the data), `expanded` (a `Set` of open folder ids), `draft` (what is being added or renamed, if anything), `error` (the duplicate message), and later `focusedId` for the keyboard.
+2. **Render recursively:** a function that renders one level and calls itself for an open folder's children. Sort each level: folders first, then by name.
+3. **Pure helpers** that return a **new** tree: `addChild`, `rename`, `remove`. Never mutate; copy each node along the path you change.
+4. **Inputs:** one small component for "type a name, Enter or Escape". Check siblings for duplicates before saving.
+5. **Keyboard last:** flatten the **visible** nodes into a list in display order; the arrow keys move an index in that list.
+
 ## Contract (the tests use exactly this)
 
 ```ts

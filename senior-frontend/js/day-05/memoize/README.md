@@ -4,6 +4,28 @@
 | --- | --- | --- |
 | Atlassian (with an optional resolver), Zeta, Meesho, Rippling (async) | 20 min | Custom keys, `this`, caching `undefined`, in-flight dedupe, evicting rejected promises |
 
+## In plain words
+
+**Memoize = "remember the answer".** The first time you call the function with some input, it computes the result and stores it. The next time you ask with the same input, it returns the stored result without computing again.
+
+Where you've used it: React's `useMemo`, a selector library like Reselect, or caching API responses so two components asking for the same user make one request.
+
+```
+square(4)  → not in cache → compute 16 → store {4: 16} → return 16
+square(4)  → in cache      → return 16 (fn not called)
+square(5)  → not in cache → compute 25 → store {4: 16, 5: 25}
+```
+
+The **key** is what decides "same input". By default it's the first argument; a **resolver** function lets the caller build the key from several arguments, for example ``(a, b) => `${a},${b}` ``.
+
+## How to approach it
+
+1. Create a `Map` for the cache and attach it to the returned function as `.cache`.
+2. On each call: work out the key (`resolver` with the same `this` and args, else `args[0]`).
+3. If `cache.has(key)`: return the stored value. (Use `has`, not `get`, because `undefined` is a valid stored result.)
+4. Otherwise call `fn` with the original `this` and args, store the result, return it. If `fn` throws, store nothing.
+5. Async: if the result is a promise, store the promise. Attach a `.catch` that removes the key if it rejects, so a failed request can be retried.
+
 ## Contract
 
 ```ts

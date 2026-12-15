@@ -6,6 +6,27 @@
 
 Write four functions that behave like the built-ins. You may use `new Promise` and `Promise.resolve`, but **not** `Promise.all`, `Promise.allSettled`, `Promise.race` or `Promise.any` (a test checks).
 
+## In plain words
+
+Each one takes **many promises** and gives back **one promise**. They differ in when that one promise settles:
+
+| Function | Settles when | Result | Real use |
+| --- | --- | --- | --- |
+| `all` | all fulfil, or the **first rejects** | `[values]` in input order | Load user + settings + permissions before showing a page |
+| `allSettled` | **all** have settled, whatever happened | `[{status, value or reason}]` | Upload 10 files; report which ones failed |
+| `race` | the **first** settles, either way | that value or error | Timeout: race the request against a timer |
+| `any` | the **first fulfils**; rejects only if **all** reject | that value, or `AggregateError` | Try 3 mirror servers; use the fastest healthy one |
+
+## How to approach it
+
+The same skeleton works for all four:
+
+1. Return `new Promise((resolve, reject) => { ... })`.
+2. Turn the input into an array (`[...values]`) and handle the **empty** case first.
+3. Loop with the index `i`. Wrap each item in `Promise.resolve(item)` (plain values and thenables become promises).
+4. In its `.then`, store the result at **`results[i]`** (not `push`, because they finish out of order), and count down how many are left.
+5. Decide per function when to call the outer `resolve` or `reject`: when the count hits 0, on the first rejection, and so on.
+
 ## Contract
 
 ```ts

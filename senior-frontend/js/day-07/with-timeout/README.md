@@ -4,6 +4,22 @@
 | --- | --- | --- |
 | Flipkart (circuit breaker that waits 300 ms), MakeMyTrip, Atlassian | 15 min | Abort the underlying work, clear the timer, a typed error |
 
+## In plain words
+
+**Give a task a deadline.** If it finishes within `ms`, you get its result. If not, you get a `TimeoutError`, and, if the task supports it, the work itself is cancelled (an aborted `fetch` stops downloading).
+
+```
+task finishes at 50 ms, ms = 100   →  resolves with the task's value; timer cleared
+task still running at 100 ms       →  rejects with TimeoutError; signal.abort() tells the task to stop
+```
+
+## How to approach it
+
+1. Create an `AbortController`. If `task` is a function, call it with `controller.signal`; otherwise it's already a promise.
+2. Return a new promise. Start a `setTimeout` for `ms` that aborts the controller and rejects with `new TimeoutError(ms)`.
+3. When the task settles first: **clear the timer** and resolve or reject with the task's outcome.
+4. A promise settles only once, so a late result after the timeout is ignored automatically.
+
 ## Contract
 
 ```ts
