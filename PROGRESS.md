@@ -34,7 +34,7 @@ Tick `[x]` when the tests pass or the item is done. Any AI working with you read
 - [ ] Design: Chat app (WhatsApp/Slack web)
 - [ ] Fundamentals / behavioral: STAR 1–3
 - [ ] DSA (2 problems): Intervals
-- [ ] Code review: CR-01 `useFetch` PR, 30 min (`senior-frontend/code-review/cr-01-use-fetch`)
+- [x] Code review: CR-01 `useFetch` PR (attempt 1: 2.5/10; redo on Day 13)
 
 ## Day 8 · Thu 17 Dec
 
@@ -81,6 +81,7 @@ Tick `[x]` when the tests pass or the item is done. Any AI working with you read
 - [ ] Design: Google Calendar
 - [ ] Fundamentals / behavioral: Next.js rendering modes, hydration, SEO
 - [ ] DSA (2 problems): Binary search
+- [ ] Redo: CR-01 `useFetch` review from scratch, 30 min; target 7/10 (`code-review/cr-01-use-fetch`, move `review.md` aside first)
 
 ## Day 14 · Wed 23 Dec
 

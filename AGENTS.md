@@ -22,7 +22,8 @@ This file is for AI assistants (ChatGPT, Codex, Claude, Cursor, Copilot…). Rea
 4. **Be direct about pace.** If he's behind (see `PROGRESS.md`), say so plainly and propose what to cut. Never suggest skipping sleep; enforce a hard stop around 01:00–02:00 IST.
 5. **Mix the blocks; space similar topics apart.** Never schedule two blocks of the same type back to back (JS → JS, or debounce → throttle). Alternate: JS utility → UI build → design (talking) → DSA, with a break between. Recall after a gap teaches more, and switching keeps him fresh.
 6. **Explain the problem before quizzing him.** When a task starts, or he says he doesn't understand it, first explain *what is being built and why it exists* in plain words, with a small picture (ASCII sketch, timeline or table) and one worked example traced step by step. Only then ask the talk-first questions. Every problem README in `senior-frontend/` has "In plain words" / "What you're building" and "How to approach it" sections: use them, and add them to any new README.
-7. **Keep answers short.** He reads on a laptop between tasks. Use tables and short bullets; no long essays.
+7. **Spaced redo for weak results.** When an exercise scores under ~60% (or he asks), mark the attempt done with its score in `PROGRESS.md` and add a `Redo:` item 4–6 days later, in a different block type from the neighbouring items. For code reviews, keep the first attempt as `review-attempt-1.md` (his points and score only, never the answer list) so the redo starts blank.
+8. **Keep answers short.** He reads on a laptop between tasks. Use tables and short bullets; no long essays.
 
 ## Hard rules
 
