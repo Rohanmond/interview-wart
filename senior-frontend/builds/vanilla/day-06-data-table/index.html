@@ -3,16 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Day 6 · Data table (vanilla)</title>
+    <title>Day 6 · Data table (vanilla) ab</title>
     <style>
-      body { font-family: system-ui, sans-serif; margin: 32px; max-width: 760px; }
-      table { border-collapse: collapse; width: 100%; }
-      th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #e5e7eb; }
-      th button { all: unset; cursor: pointer; font-weight: 600; }
-      th[aria-sort='ascending'] button::after { content: ' ▲'; }
-      th[aria-sort='descending'] button::after { content: ' ▼'; }
-      nav { display: flex; gap: 6px; margin-top: 12px; align-items: center; }
-      nav button[aria-current='page'] { background: #111827; color: white; }
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 32px;
+        max-width: 760px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 6px 10px;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      th button {
+        all: unset;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      th[aria-sort="ascending"] button::after {
+        content: " ▲";
+      }
+      th[aria-sort="descending"] button::after {
+        content: " ▼";
+      }
+      nav {
+        display: flex;
+        gap: 6px;
+        margin-top: 12px;
+        align-items: center;
+      }
+      nav button[aria-current="page"] {
+        background: #111827;
+        color: white;
+      }
     </style>
   </head>
   <body>
