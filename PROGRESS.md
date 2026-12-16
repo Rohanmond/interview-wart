@@ -73,6 +73,7 @@ Tick `[x]` when the tests pass or the item is done. Any AI working with you read
 - [ ] Fundamentals / behavioral: React internals; build useState/useEffect
 - [ ] DSA (2 problems): Heaps, quickselect
 - [ ] Debug: Debug 01 cart state bugs, 40 min (`builds/src/debug/debug-01-cart`)
+- [ ] Redo: `runWithLimit` from memory, 15 min, no notes (`js/day-07/run-with-limit`; used hint 3 on Day 7)
 
 ## Day 13 · Tue 22 Dec
 
