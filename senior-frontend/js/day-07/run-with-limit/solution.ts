@@ -1,9 +1,35 @@
-import { isMain, sleep } from '../../lib/harness';
+import { isMain, sleep } from "../../lib/harness";
 
 /** Spec: README.md in this folder. */
-export function runWithLimit<T>(tasks: Array<() => Promise<T>>, limit: number): Promise<T[]> {
-  // TODO(Rohan)
-  throw new Error('runWithLimit: not implemented yet');
+export function runWithLimit<T>(
+  tasks: Array<() => Promise<T>>,
+  limit: number,
+): Promise<T[]> {
+  return new Promise((resolve, rej) => {
+    let resultCounter = 0;
+    let currTaskCounter = 0;
+    const outputResult = Array.from({ length: tasks.length }, () => null);
+
+    const run = () => {
+      const currTaskIndex = currTaskCounter;
+      currTaskCounter++;
+      Promise.resolve(tasks[currTaskIndex])
+        .then((data) => {
+          outputResult[currTaskIndex] = data;
+          resultCounter++;
+          if (resultCounter === outputResult.length) resolve(outputResult);
+
+          run();
+        })
+        .catch((error) => {
+          rej(error);
+        });
+    };
+
+    for (let i = 0; i < limit; i++) {
+      run();
+    }
+  });
 }
 
 // ───────────────────────────── Playground ─────────────────────────────
@@ -16,5 +42,5 @@ if (isMain(import.meta.url)) {
     console.log(`${Date.now() - start}ms done  ${i}`);
     return i;
   });
-  runWithLimit(tasks, 2).then((r) => console.log('result', r)); // [0, 1, 2, 3] after ~350ms
+  runWithLimit(tasks, 2).then((r) => console.log("result", r)); // [0, 1, 2, 3] after ~350ms
 }

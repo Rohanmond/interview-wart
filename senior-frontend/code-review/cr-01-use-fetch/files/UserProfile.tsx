@@ -1,9 +1,9 @@
-import { useFetch } from '../hooks/useFetch';
-import { Spinner } from '../ui/Spinner';
+import { useFetch } from "../hooks/useFetch";
+import { Spinner } from "../ui/Spinner";
 
 export function UserProfile({ userId }: { userId: string }) {
   const { data, loading } = useFetch(`/api/users/${userId}`, {
-    headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
+    headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
   });
 
   if (loading) return <Spinner />;
