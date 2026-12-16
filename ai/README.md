@@ -36,4 +36,5 @@ Open the agent in the repo folder. It reads `AGENTS.md`, can run the tests itsel
 | `npm run ai -- today` | Today's plan row + everything still unticked in `PROGRESS.md` from earlier days |
 | `npm run ai -- debounce` · `day-07` · `min-heap` · `0347` | Any utility, build or DSA problem; matched by folder name |
 | `npm run ai -- day-05-autocomplete` | A design prompt + your answer |
+| `npm run ai -- cr-01` | A code-review PR + your `review.md` (+ the answer key for grading, only once your review exists) |
 | `npm run ai -- memoize --print` | Print instead of copying |

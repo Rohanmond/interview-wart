@@ -9,6 +9,7 @@ Everything for the senior frontend plan (Days 5–30, Mon 14 Dec 2026 to Fri 8 J
 | [`js/`](js/) | JS-internals round: utilities and polyfills with specs and tests, one folder per day | `npm run sjs watch -- <name>` |
 | [`builds/`](builds/) | Machine-coding round: React + TS builds and vanilla JS builds, timed, with tests and a browser lab | `npm run sfe dev`, `npm run sfe watch -- day-07` |
 | [`design/`](design/) | Frontend system design (RADIO): a template and one prompt per day with what to cover and what interviewers push on | write `answers/day-XX.md` |
+| [`code-review/`](code-review/README.md) | Code review rounds: review realistic PRs (write comments, get graded) and debug-and-fix buggy React with failing tests | `npm run ai -- cr-01` · `npm run sfe watch -- debug-01` |
 | [`behavioral/`](behavioral/) | Hiring-manager and values rounds: STAR template, 8 story slots, project pitch, question bank | |
 | [`take-home/`](take-home/) | Startup-style take-homes and trial days (Days 10, 17, 24) | |
 | [`mocks/`](mocks/) | How the Sunday mock loops with me run | |

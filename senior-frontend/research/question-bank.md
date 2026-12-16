@@ -44,6 +44,10 @@ Autocomplete · news feed · chat (WhatsApp / Slack / Teams) · restaurant page 
 
 URL shortener · rate limiter · LRU / cache · WhatsApp · BookMyShow seat locking · Splitwise · feature-flag system · YouTube comments.
 
+## Code review and debugging rounds
+
+Review of your own machine-coding code line by line (Flipkart UI-2) · review a merge request async, then fix it live (GitLab) · debug a broken React app in the OA (Walmart SDE-3) · a debugging-focused HM round and "optimise this snippet from our codebase" (MakeMyTrip). Practice: `senior-frontend/code-review/`.
+
 ## Hiring manager, values, founder
 
 Hardest project and what you'd rebuild · a performance fix with numbers · a production incident · disagreement and conflict · mentoring · tech debt · saying no with data · why startup vs big tech · how you used AI tools · why you're looking (layoff) · Atlassian values · Amazon leadership principles.

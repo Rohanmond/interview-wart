@@ -34,6 +34,7 @@ Tick `[x]` when the tests pass or the item is done. Any AI working with you read
 - [ ] Design: Chat app (WhatsApp/Slack web)
 - [ ] Fundamentals / behavioral: STAR 1–3
 - [ ] DSA (2 problems): Intervals
+- [ ] Code review: CR-01 `useFetch` PR, 30 min (`senior-frontend/code-review/cr-01-use-fetch`)
 
 ## Day 8 · Thu 17 Dec
 
@@ -50,6 +51,7 @@ Tick `[x]` when the tests pass or the item is done. Any AI working with you read
 - [ ] Design: Kanban / JIRA board
 - [ ] Fundamentals / behavioral: Security: XSS, CSRF, CSP, CORS, JWT refresh
 - [ ] DSA (2 problems): Graphs, topo sort
+- [ ] Code review: CR-02 product search PR, 30 min (`code-review/cr-02-product-search`)
 
 ## Day 10 · Sat 19 Dec
 
@@ -70,6 +72,7 @@ Tick `[x]` when the tests pass or the item is done. Any AI working with you read
 - [ ] Design: Design system
 - [ ] Fundamentals / behavioral: React internals; build useState/useEffect
 - [ ] DSA (2 problems): Heaps, quickselect
+- [ ] Debug: Debug 01 cart state bugs, 40 min (`builds/src/debug/debug-01-cart`)
 
 ## Day 13 · Tue 22 Dec
 
@@ -86,6 +89,7 @@ Tick `[x]` when the tests pass or the item is done. Any AI working with you read
 - [ ] Design: E-commerce listing + product page
 - [ ] Fundamentals / behavioral: Networking and caching
 - [ ] DSA (2 problems): Trees: views, LCA
+- [ ] Code review: CR-03 modal PR, 30 min (`code-review/cr-03-modal`)
 
 ## Day 15 · Thu 24 Dec
 
@@ -102,6 +106,7 @@ Tick `[x]` when the tests pass or the item is done. Any AI working with you read
 - [ ] Design: Toast / notification system
 - [ ] Fundamentals / behavioral: Bundling, micro-frontends
 - [ ] DSA (2 problems): 1-D DP
+- [ ] Code review: CR-04 vanilla infinite scroll PR, 30 min (`code-review/cr-04-infinite-scroll`)
 
 ## Day 17 · Sat 26 Dec
 
@@ -122,6 +127,7 @@ Tick `[x]` when the tests pass or the item is done. Any AI working with you read
 - [ ] Design: JSON-driven form engine
 - [ ] Fundamentals / behavioral: Accessibility
 - [ ] DSA (2 problems): Linked list, min stack
+- [ ] Debug: Debug 02 OTP timer + search race, 40 min (`builds/src/debug/debug-02-countdown-search`)
 
 ## Day 20 · Tue 29 Dec
 

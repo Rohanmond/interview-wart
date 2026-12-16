@@ -26,6 +26,8 @@ This file is for AI assistants (ChatGPT, Codex, Claude, Cursor, Copilot…). Rea
 
 ## Hard rules
 
+- **Code review exercises:** never reveal or hint at the issues in a `cr-XX` PR before his `review.md` exists. Don't decode `.answer-key.md.b64` until then (`npm run ai -- cr-XX` includes the key only after `review.md` exists). Grade with: issues found / total, severity right or wrong, false positives, comment quality (what → why → fix), and tone.
+
 - **Never edit `*.test.ts(x)` files** to make tests pass. Tests are the spec.
 - **Never commit solutions he didn't write.** Reference solutions stay out of the repo. Write code into his files only when he explicitly asks you to.
 - **Don't invent company facts.** Interview claims come from `senior-frontend/research/` (with sources). If you add new ones, cite a source.
@@ -41,6 +43,7 @@ This file is for AI assistants (ChatGPT, Codex, Claude, Cursor, Copilot…). Rea
 | `senior-frontend/js/day-XX/<name>/` | JS-internals utilities: `README.md` (spec) · `solution.ts` (his code) · `solution.test.ts` |
 | `senior-frontend/builds/` | Machine-coding builds (React in `src/builds/`, vanilla in `vanilla/`) |
 | `senior-frontend/design/` | Frontend system design prompts (RADIO); his answers go in `design/answers/` |
+| `senior-frontend/code-review/` | Code review practice: PR-review exercises (`cr-XX`: he writes `review.md`; an encoded answer key is for graders only) and debug-and-fix exercises (`builds/src/debug/`, failing tests) |
 | `senior-frontend/behavioral/` | STAR stories, project pitch, HM questions |
 | `senior-frontend/take-home/` | Startup-style take-home briefs |
 | `tracks/01-dsa/` | DSA in TypeScript (2 problems a day); `structures/min-heap` is a heap he builds |

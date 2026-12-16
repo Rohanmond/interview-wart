@@ -25,7 +25,7 @@ const WORKSPACES = [
   { dir: 'tracks/03-machine-coding/ui', name: '@iw/mc-ui' },
   { dir: 'tracks/05-system-design', name: '@iw/design' },
 ];
-const SEARCH_ROOTS = [...WORKSPACES.map((w) => w.dir), 'senior-frontend/design'];
+const SEARCH_ROOTS = [...WORKSPACES.map((w) => w.dir), 'senior-frontend/design', 'senior-frontend/code-review'];
 const SKIP = new Set(['node_modules', 'dist', '.vite', 'coverage', 'lib', 'answers']);
 
 const rel = (p: string) => relative(ROOT, p);
@@ -106,7 +106,8 @@ function findTarget(t: string): string {
   const q = t.toLowerCase();
   // Prefer folders that hold a README (a problem), then exact names, then substring matches.
   const isProblem = (p: string) =>
-    (statSync(p).isDirectory() && existsSync(join(p, 'README.md'))) || p.endsWith('.md');
+    (statSync(p).isDirectory() && (existsSync(join(p, 'README.md')) || existsSync(join(p, 'PR.md')))) ||
+    p.endsWith('.md');
   let hits = all.filter((p) => isProblem(p) && name(p) === q);
   if (!hits.length) hits = all.filter((p) => isProblem(p) && name(p).includes(q));
   if (!hits.length) hits = all.filter((p) => name(p).includes(q));
@@ -140,8 +141,9 @@ function collect(target: string): { files: string[]; tests: string[] } {
     }
   };
   visit(target);
-  // README first.
-  files.sort((a, b) => Number(basename(b) === 'README.md') - Number(basename(a) === 'README.md'));
+  // README / PR description first, the reviewer's own review.md last.
+  const rank = (f: string) => (['README.md', 'PR.md'].includes(basename(f)) ? 0 : basename(f) === 'review.md' ? 2 : 1);
+  files.sort((a, b) => rank(a) - rank(b));
   return { files, tests };
 }
 
@@ -203,11 +205,18 @@ if (target === 'today') {
   const t = findTarget(target);
   const { files, tests } = collect(t);
   const isDesign = t.endsWith('.md');
+  const isReview = existsSync(join(t, 'PR.md'));
+  const reviewFile = join(t, 'review.md');
+  const keyFile = join(t, '.answer-key.md.b64');
   out = [
     `# Review request: \`${rel(t)}\``,
     '',
     'You are my senior-frontend interview mentor; follow the rules in the project instructions (ai/MENTOR_PROMPT.md / AGENTS.md).',
-    isDesign
+    isReview
+      ? existsSync(reviewFile)
+        ? 'This is a CODE REVIEW exercise. I read the PR and wrote my review in review.md. Grade my review against the answer key at the end: list which issues I found (with severity right/wrong), which I missed, any false positives, and the quality of my comments (clear what → why → fix, tone). Give a score: issues found / total, then 1–2 things to do better in my next review.'
+        : 'This is a CODE REVIEW exercise, but I have not written review.md yet. Do NOT reveal any issues. Explain the format in 3 lines and ask me to start with the checklist in senior-frontend/code-review/CHECKLIST.md.'
+      : isDesign
       ? 'Review my design answer as the interviewer: score each RADIO section out of 5, list what is missing, then ask me your 3 hardest follow-ups one at a time. If there is no answer file yet, ask me the talk-first questions for this prompt instead.'
       : 'Review my attempt like an interviewer: score (X/Y tests), bugs ordered by impact with WHY and WHERE (hints, not rewrites, unless I ask for hint 3), then 1–2 senior-level notes. If all tests pass: one edge case the tests miss + one follow-up question an interviewer would ask.',
     '',
@@ -215,7 +224,11 @@ if (target === 'today') {
     '',
     ...files.map((f) => fence(f, read(f))),
     ...(tests.length ? ['## Tests (the spec; I must not edit these)', '', ...tests.map((f) => fence(f, read(f)))] : []),
-    isDesign ? '' : runChecks(t),
+    isReview && existsSync(reviewFile) && existsSync(keyFile)
+      ? '## Answer key (for the grader; I have already written my review above)\n\n' +
+        Buffer.from(read(keyFile).replace(/\s+/g, ''), 'base64').toString('utf8')
+      : '',
+    isDesign || isReview ? '' : runChecks(t),
   ].join('\n');
 }
 
