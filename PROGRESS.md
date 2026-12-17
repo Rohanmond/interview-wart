@@ -6,14 +6,13 @@ Tick `[x]` when the tests pass or the item is done. Any AI working with you read
 
 - [x] DSA: Two Sum (`tracks/01-dsa/day-01/0001-two-sum`)
 - [x] DSA: Group Anagrams (`tracks/01-dsa/day-01/0049-group-anagrams`)
-- [ ] DSA: Top K Frequent (heap + bucket) (`tracks/01-dsa/day-01/0347-top-k-frequent-elements`)
-- [ ] DSA: min-heap (`tracks/01-dsa/structures/min-heap`)
+- [x] DSA: min-heap (11/11)
 - [ ] Original Days 1–4 rows in Tracks 2, 3, 5 (optional catch-up; Days 5+ supersede them)
 
 ## Day 5 · Mon 14 Dec
 
 - [x] JS: debounce (13/13)
-- [ ] JS: memoize (`senior-frontend/js/day-05/memoize`)
+- [x] JS: memoize (10/10)
 - [ ] Build: Autocomplete (`tracks/03`, day-01)
 - [ ] Design: RADIO + autocomplete (`design/day-05`)
 - [ ] Fundamentals / behavioral: 8 STAR headlines + 90-sec pitch
@@ -22,14 +21,15 @@ Tick `[x]` when the tests pass or the item is done. Any AI working with you read
 ## Day 6 · Tue 15 Dec
 
 - [ ] JS: MyPromise + all/allSettled/race/any (`js/day-06`)
-- [ ] Build: Vanilla: data table + pagination (`builds/vanilla/day-06-data-table`)
+- [x] Build: data table + pagination (20/25; summary, empty state, destroy + 4 review fixes → Day 11)
 - [ ] Design: News feed
 - [ ] Fundamentals / behavioral: Event loop, rendering pipeline, async vs defer
 - [ ] DSA (2 problems): Sliding window
 
 ## Day 7 · Wed 16 Dec
 
-- [ ] JS: runWithLimit, retry, withTimeout (`js/day-07`)
+- [x] JS: runWithLimit (8/8, hint 3)
+- [ ] JS: retry + withTimeout (`js/day-07`)
 - [ ] Build: React: file explorer (`builds/src/builds/day-07-file-explorer`)
 - [ ] Design: Chat app (WhatsApp/Slack web)
 - [ ] Fundamentals / behavioral: STAR 1–3
@@ -64,6 +64,7 @@ Tick `[x]` when the tests pass or the item is done. Any AI working with you read
 
 - [ ] JS: **Mock 1**
 - [ ] Build: Redo the Redo rows
+- [ ] Redo: data table: summary line, empty state, destroy, + review fixes (state in one place, `for…of columns`, types)
 
 ## Day 12 · Mon 21 Dec
 
@@ -74,6 +75,7 @@ Tick `[x]` when the tests pass or the item is done. Any AI working with you read
 - [ ] DSA (2 problems): Heaps, quickselect
 - [ ] Debug: Debug 01 cart state bugs, 40 min (`builds/src/debug/debug-01-cart`)
 - [ ] Redo: `runWithLimit` from memory, 15 min, no notes (`js/day-07/run-with-limit`; used hint 3 on Day 7)
+- [ ] DSA: Top K Frequent with your heap, then the bucket version (`tracks/01-dsa/day-01/0347-top-k-frequent-elements`; moved from Day 5 to space it after the heap)
 
 ## Day 13 · Tue 22 Dec
 
