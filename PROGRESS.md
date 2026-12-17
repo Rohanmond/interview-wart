@@ -16,7 +16,7 @@ Tick `[x]` when the tests pass or the item is done. Any AI working with you read
 - [ ] Build: Autocomplete (`tracks/03`, day-01)
 - [ ] Design: RADIO + autocomplete (`design/day-05`)
 - [ ] Fundamentals / behavioral: 8 STAR headlines + 90-sec pitch
-- [ ] DSA: Top K (heap), hashing
+- [x] DSA: hashing (Two Sum, Group Anagrams); Top K moved to Day 12
 
 ## Day 6 · Tue 15 Dec
 
