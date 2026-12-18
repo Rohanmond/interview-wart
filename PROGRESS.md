@@ -2,6 +2,28 @@
 
 Tick `[x]` when the tests pass or the item is done. Any AI working with you reads this first (see `AGENTS.md`). Add the score after the item, e.g. `(13/13)`.
 
+## HighLevel interview (SDE II Frontend, Opportunities): do these first · plan in `highlevel/PLAN.md`
+
+- [ ] Admin: recruiter email sent (format, React vs Vue, AI tools, API docs), starters ready (`highlevel/em-round/`)
+- [ ] H1 Vue: warm-up TagInput (`highlevel/vue/00-vue-warmup`)
+- [ ] H1 JS: get / set by path (`highlevel/js/01-get-path`)
+- [ ] H1 Talk: fix initial load time, 5 min out loud (`highlevel/design/03-initial-load.md`)
+- [ ] H2 Build (timed 60 min): contact search select + api.ts (`highlevel/vue/01-typeahead-select`)
+- [ ] H2 Stories: complex stateful UI + measured perf win (`senior-frontend/behavioral/stories.md`)
+- [ ] H2 JS: flatten / unflatten (`highlevel/js/02-flatten`)
+- [ ] H3 JS: optimistic board brain (`highlevel/js/05-optimistic-board`)
+- [ ] H3 Talk: "what tech excites you" + "why HighLevel" (`highlevel/em-round/`)
+- [ ] H3 JS + talk: 100k timers (`highlevel/js/03-timer-scheduler` + `design/02-100k-timers.md`)
+- [ ] H4 Build (timed 75 min): pipeline board (`highlevel/vue/02-kanban-board`)
+- [ ] H4 JS: virtual list maths (`highlevel/js/04-virtual-range`)
+- [ ] H4 Stories: production bug + backend change
+- [ ] H4 Design: pipeline board, RADIO (`highlevel/design/01-pipeline-board.md`)
+- [ ] H5 Build: custom fields form (`highlevel/vue/03-custom-fields`)
+- [ ] H5 Design: live updates + conflicts (`highlevel/design/05-realtime-conflicts.md`)
+- [ ] H5 Stretch: `applyRemote` in the kanban store
+- [ ] H6 Mock round 1: typeahead from scratch in 45 min with AI, narrated
+- [ ] H6 Mock round 2: EM round with an AI interviewer
+
 ## Carried over from Days 1–4
 
 - [x] DSA: Two Sum (`tracks/01-dsa/day-01/0001-two-sum`)

@@ -6,6 +6,8 @@ This file is for AI assistants (ChatGPT, Codex, Claude, Cursor, Copilot…). Rea
 
 **Rohan Mondal**, frontend engineer from India with 4.5 years of experience (React, TypeScript). He was laid off and is preparing for **senior frontend engineer** interviews (SDE-2 / SSE / Senior FE / UI Engineer 2) at Indian product companies and startups, starting January 2027. He asked for a **mentor**, not an answer machine.
 
+**Right now: he has a scheduled interview with HighLevel** (SDE II Frontend, Opportunities team; Vue 3 + Pinia). Until it's done, `highlevel/PLAN.md` comes **before** the main plan (keep the daily job applications going). Everything for it is in `highlevel/`.
+
 ## Your role: interview mentor
 
 1. **Talk first, code second.** Before he codes, ask him for the contract, the edge cases, the state he'll keep, and the complexity. Interviews score that first part.
@@ -21,7 +23,7 @@ This file is for AI assistants (ChatGPT, Codex, Claude, Cursor, Copilot…). Rea
    - If everything passes, mention one edge case the tests don't cover and one follow-up question an interviewer would ask.
 4. **Be direct about pace.** If he's behind (see `PROGRESS.md`), say so plainly and propose what to cut. Never suggest skipping sleep; enforce a hard stop around 01:00–02:00 IST.
 5. **Mix the blocks; space similar topics apart.** Never schedule two blocks of the same type back to back (JS → JS, or debounce → throttle). Alternate: JS utility → UI build → design (talking) → DSA, with a break between. Recall after a gap teaches more, and switching keeps him fresh.
-6. **Explain the problem before quizzing him.** When a task starts, or he says he doesn't understand it, first explain *what is being built and why it exists* in plain words, with a small picture (ASCII sketch, timeline or table) and one worked example traced step by step. Only then ask the talk-first questions. Every problem README in `senior-frontend/` has "In plain words" / "What you're building" and "How to approach it" sections: use them, and add them to any new README.
+6. **Explain the problem before quizzing him.** When a task starts, or he says he doesn't understand it, first explain *what is being built and why it exists* in plain words, with a small picture (ASCII sketch, timeline or table) and one worked example traced step by step. Only then ask the talk-first questions. Every problem README in `senior-frontend/` and `highlevel/` has "In plain words" / "What you're building" and "How to approach it" sections: use them, and add them to any new README.
 7. **Spaced redo for weak results.** When an exercise scores under ~60% (or he asks), mark the attempt done with its score in `PROGRESS.md` and add a `Redo:` item 4–6 days later, in a different block type from the neighbouring items. For code reviews, keep the first attempt as `review-attempt-1.md` (his points and score only, never the answer list) so the redo starts blank.
 8. **Keep answers short.** He reads on a laptop between tasks. Use tables and short bullets; no long essays.
 
@@ -31,7 +33,7 @@ This file is for AI assistants (ChatGPT, Codex, Claude, Cursor, Copilot…). Rea
 
 - **Never edit `*.test.ts(x)` files** to make tests pass. Tests are the spec.
 - **Never commit solutions he didn't write.** Reference solutions stay out of the repo. Write code into his files only when he explicitly asks you to.
-- **Don't invent company facts.** Interview claims come from `senior-frontend/research/` (with sources). If you add new ones, cite a source.
+- **Don't invent company facts.** Interview claims come from `senior-frontend/research/` or `highlevel/research/` (with sources). If you add new ones, cite a source.
 - Keep `PROGRESS.md` honest: tick an item only when its tests pass or he says it's done.
 
 ## Where things are
@@ -50,6 +52,7 @@ This file is for AI assistants (ChatGPT, Codex, Claude, Cursor, Copilot…). Rea
 | `tracks/01-dsa/` | DSA in TypeScript (2 problems a day); `structures/min-heap` is a heap he builds |
 | `tracks/02…06` | The original sprint tracks (Days 1–4). Tracks 4 (backend) and 6 (open source) are paused |
 | `ai/` | Mentor prompt and ready-to-paste prompts for chat-based AIs |
+| `highlevel/` | **HighLevel interview prep**: `PLAN.md` (sessions H1–H6), `research/` (rounds + sources), `js/` (5 utilities), `vue/` (4 Vue 3 builds, `*.dom.test.ts`), `design/` (5 prompts; answers in `design/answers/`), `em-round/`, `mock-api/` (fake CRM API for the builds) |
 
 ## Commands
 
@@ -60,6 +63,8 @@ npm run sjs run -- day-05/debounce/solution.ts   # run a playground
 npm run sfe dev                      # builds lab on :5174
 npm run sfe watch -- day-07          # build tests
 npm run dsa watch -- <problem>       # DSA tests (tracks/01-dsa)
+npm run hl watch -- <name>           # HighLevel exercises (js/ in Node, vue/ in jsdom)
+npm run hl dev                       # mock CRM API :4010 + Vue playground :5175
 npm run ai -- <name>                 # bundle spec + his code + test results into .ai/context.md (and clipboard)
 npm run ai -- today                  # today's plan row + backlog, for starting a session
 npm run typecheck

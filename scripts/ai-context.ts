@@ -20,18 +20,19 @@ const NO_TESTS = args.includes('--no-tests');
 const WORKSPACES = [
   { dir: 'senior-frontend/js', name: '@iw/sfe-js' },
   { dir: 'senior-frontend/builds', name: '@iw/sfe-builds' },
+  { dir: 'highlevel', name: '@iw/hl' },
   { dir: 'tracks/01-dsa', name: '@iw/dsa' },
   { dir: 'tracks/02-js-react', name: '@iw/js' },
   { dir: 'tracks/03-machine-coding/ui', name: '@iw/mc-ui' },
   { dir: 'tracks/05-system-design', name: '@iw/design' },
 ];
-const SEARCH_ROOTS = [...WORKSPACES.map((w) => w.dir), 'senior-frontend/design', 'senior-frontend/code-review'];
+const SEARCH_ROOTS = [...WORKSPACES.map((w) => w.dir), 'senior-frontend/design', 'senior-frontend/code-review', 'highlevel/design'];
 const SKIP = new Set(['node_modules', 'dist', '.vite', 'coverage', 'lib', 'answers']);
 
 const rel = (p: string) => relative(ROOT, p);
 const read = (p: string) => readFileSync(p, 'utf8');
 const fence = (path: string, body: string) => {
-  const lang = path.endsWith('.tsx') ? 'tsx' : path.endsWith('.ts') ? 'ts' : path.endsWith('.md') ? 'md' : '';
+  const lang = path.endsWith('.tsx') ? 'tsx' : path.endsWith('.ts') ? 'ts' : path.endsWith('.vue') ? 'vue' : path.endsWith('.md') ? 'md' : '';
   return `### \`${rel(path)}\`\n\n\`\`\`\`${lang}\n${body.trimEnd()}\n\`\`\`\`\n`;
 };
 const stripAnsi = (s: string) => s.replace(/\u001b\[[0-9;]*m/g, '');
@@ -93,7 +94,7 @@ function walk(dir: string, depth: number, out: string[]) {
     if (e.isDirectory()) {
       out.push(p);
       walk(p, depth - 1, out);
-    } else if (e.name.endsWith('.md') && dir.endsWith(join('senior-frontend', 'design'))) out.push(p);
+    } else if (e.name.endsWith('.md') && e.name !== 'README.md' && basename(dir) === 'design') out.push(p);
   }
 }
 
@@ -102,6 +103,9 @@ function findTarget(t: string): string {
   if (existsSync(direct)) return direct;
   const all: string[] = [];
   for (const r of SEARCH_ROOTS) walk(join(ROOT, r), 4, all);
+  const unique = [...new Set(all)];
+  all.length = 0;
+  all.push(...unique);
   const name = (p: string) => basename(p).replace(/\.md$/, '').toLowerCase();
   const q = t.toLowerCase();
   // Prefer folders that hold a README (a problem), then exact names, then substring matches.
@@ -126,7 +130,7 @@ function collect(target: string): { files: string[]; tests: string[] } {
   if (target.endsWith('.md')) {
     // A design prompt: include its answer if it exists.
     const m = /day-(\d+)/.exec(basename(target));
-    const answer = m && join(dirname(target), 'answers', `day-${m[1]}.md`);
+    const answer = join(dirname(target), 'answers', m ? `day-${m[1]}.md` : basename(target));
     return { files: [target, ...(answer && existsSync(answer) ? [answer] : [])], tests: [] };
   }
   const files: string[] = [];
@@ -137,7 +141,7 @@ function collect(target: string): { files: string[]; tests: string[] } {
       if (e.isDirectory()) {
         if (!SKIP.has(e.name)) visit(p);
       } else if (/\.test\.tsx?$/.test(e.name)) tests.push(p);
-      else if (/\.(ts|tsx|md)$/.test(e.name) && !e.name.endsWith('.d.ts')) files.push(p);
+      else if (/\.(ts|tsx|vue|md)$/.test(e.name) && !e.name.endsWith('.d.ts')) files.push(p);
     }
   };
   visit(target);
@@ -187,7 +191,9 @@ function runChecks(target: string): string {
   } catch {
     report += '```\n' + stripAnsi((v.stdout ?? '') + (v.stderr ?? '')).slice(-3000) + '\n```\n';
   }
-  const tsc = spawnSync('npx', ['tsc', '--noEmit', '-p', 'tsconfig.json'], { cwd: wsDir, encoding: 'utf8', timeout: 120_000 });
+  // .vue files need vue-tsc; plain tsc can't read them.
+  const checker = ws.name === '@iw/hl' ? 'vue-tsc' : 'tsc';
+  const tsc = spawnSync('npx', [checker, '--noEmit', '-p', 'tsconfig.json'], { cwd: wsDir, encoding: 'utf8', timeout: 120_000 });
   const mine = stripAnsi(tsc.stdout ?? '')
     .split('\n')
     .filter((l) => l.startsWith(filter === '.' ? '' : filter) && /error TS/.test(l));

@@ -1,7 +1,7 @@
 {
   "name": "interview-wart",
   "private": true,
-  "description": "Rohan's interview sprint: senior frontend prep (senior-frontend/) plus the original 6 tracks. Every problem runnable and tested.",
+  "description": "Rohan's interview sprint: senior frontend prep (senior-frontend/), HighLevel interview prep (highlevel/), plus the original 6 tracks. Every problem runnable and tested.",
   "engines": {
     "node": ">=20.11"
   },
@@ -14,7 +14,8 @@
     "tracks/05-system-design",
     "tracks/06-open-source",
     "senior-frontend/js",
-    "senior-frontend/builds"
+    "senior-frontend/builds",
+    "highlevel"
   ],
   "scripts": {
     "dsa": "npm run -w @iw/dsa",
@@ -26,6 +27,7 @@
     "oss": "npm run -w @iw/oss",
     "sjs": "npm run -w @iw/sfe-js",
     "sfe": "npm run -w @iw/sfe-builds",
+    "hl": "npm run -w @iw/hl",
     "ai": "tsx scripts/ai-context.ts",
     "dev": "concurrently -n api,ui -c blue,magenta \"npm run dev -w @iw/mc-api\" \"npm run dev -w @iw/mc-ui\"",
     "test:all": "npm run test --workspaces --if-present",

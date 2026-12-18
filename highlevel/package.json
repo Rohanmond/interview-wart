@@ -1,0 +1,27 @@
+{
+  "name": "@iw/hl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n api,vue -c blue,green \"tsx mock-api/server.ts\" \"vite\"",
+    "api": "tsx mock-api/server.ts",
+    "vite": "vite",
+    "test": "vitest run",
+    "watch": "vitest",
+    "run": "tsx",
+    "typecheck": "vue-tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "pinia": "^3.0.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/user-event": "^14.5.2",
+    "@testing-library/vue": "^8.1.0",
+    "@vitejs/plugin-vue": "^5.2.0",
+    "jsdom": "^25.0.1",
+    "vite": "^5.4.11",
+    "vue-tsc": "^2.2.0"
+  }
+}
